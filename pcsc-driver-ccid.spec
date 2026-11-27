@@ -1,12 +1,12 @@
 Summary:	Generic USB CCID (Chip/Smart Card Interface Devices) driver
 Summary(pl.UTF-8):	Ogólny sterownik USB CCID (Chip/Smart Card Interface Devices)
 Name:		pcsc-driver-ccid
-Version:	1.8.0
+Version:	1.8.4
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://ccid.apdu.fr/files/ccid-%{version}.tar.xz
-# Source0-md5:	23a1f44b11ecaa2d8921526d3bc4ee74
+# Source0-md5:	ac88a6efca211a9bb8e5d8cfb7c008af
 URL:		https://ccid.apdu.fr/
 BuildRequires:	flex
 BuildRequires:	libusb-devel >= 1.0.9
@@ -93,7 +93,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS README.md SCARDGETATTRIB.md readers/supported_readers.txt
+%doc AUTHORS README.md SCARDGETATTRIB.md src/supported_readers.txt
 %dir %{usbdropdir}/ifd-ccid.bundle
 %dir %{usbdropdir}/ifd-ccid.bundle/Contents
 %{usbdropdir}/ifd-ccid.bundle/Contents/Info.plist
@@ -103,7 +103,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files serial
 %defattr(644,root,root,755)
-%doc AUTHORS README.md SCARDGETATTRIB.md readers/supported_readers.txt
+%doc AUTHORS README.md SCARDGETATTRIB.md src/supported_readers.txt
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/reader.conf.d/libccidtwin
 %dir %{ccidtwindir}
 %attr(755,root,root) %{ccidtwindir}/libccidtwin.so*
